@@ -4,14 +4,13 @@
 
 DMOS brings together a handheld RGB–NIR imaging and analysis system, a paired ocular surface dataset, and the Dual-Modal Asymmetric Ocular Segmentation (DAOS) framework for quantitative eyelid and meibomian gland analysis.
 
-![DMOS imaging system and segmentation architecture](docs/assets/dmos-system.png)
-
 ## Overview
 
-- **Dual-modal acquisition:** a shared optical path with visible and 850 nm near-infrared illumination; approximately 150 ms between modalities, with integrated edge computing and result visualization.
-- **Asymmetric fusion:** RGB-dominant eyelid features and NIR-dominant gland features interact through task-aware residual modulation (TRM) in DAOS.
-- **Anatomy-guided segmentation:** eyelid ROI refinement, high-resolution gland injection, and Gland-Gap Convolution (G²Conv) use adaptive curvilinear sampling and gap supervision to preserve fine gland structures and separation.
+- **Dual-modal acquisition:** a handheld system that captures paired visible (RGB) and near-infrared (NIR) images of the everted eyelid.
+- **Automated segmentation:** DAOS jointly segments the eyelid and meibomian glands from the paired images.
 - **Quantitative analysis:** the MG ratio is the segmented gland area divided by the segmented eyelid area.
+
+> Technical details of the imaging system and the DAOS framework will be released after the manuscript is published.
 
 ## DMOS dataset
 
@@ -28,7 +27,7 @@ DAOS results from the manuscript (mean ± standard deviation over three random s
 | DMOS | 94.567 ± 0.050 | 77.650 ± 0.098 | 85.277 ± 0.108 | 56.573 ± 1.133 |
 | MGD1K | 97.430 ± 0.053 | 83.150 ± 0.040 | 91.540 ± 0.066 | 41.273 ± 0.070 |
 
-On DMOS, DAOS improves MG Dice and clDice over the strongest multimodal fusion baseline by 2.350 and 2.354 percentage points, respectively. For MGD1K, the same image is fed into both encoders to evaluate single-modality segmentation.
+On DMOS, DAOS improves MG Dice and clDice over the strongest multimodal fusion baseline by 2.350 and 2.354 percentage points, respectively. MGD1K is used to evaluate single-modality segmentation.
 
 ![Qualitative segmentation comparison on DMOS](docs/assets/dmos-results.png)
 
