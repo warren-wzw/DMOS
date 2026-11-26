@@ -12,3 +12,6 @@
 .system-overview .main-figure{height:clamp(260px,35vw,400px);object-fit:contain}
 .system-overview figcaption{margin:8px 0 0}
 @media(max-width:700px){.system-overview{grid-template-columns:1fr;gap:16px}.system-overview .main-figure{height:auto}.system-overview .device-demo{width:100%;max-width:360px;justify-self:center}}
+.system-overview.single{grid-template-columns:minmax(0,1fr);justify-items:center}
+.system-overview.single .device-demo{width:100%;max-width:560px}
+.system-overview.single .main-figure{height:auto}

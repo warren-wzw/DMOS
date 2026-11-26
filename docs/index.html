@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="DMOS: dual-modal visible and near-infrared imaging for ocular surface analysis, with paired data and anatomy-aware segmentation.">
+  <meta name="description" content="DMOS: dual-modal visible and near-infrared imaging for ocular surface analysis, with paired data and automated segmentation.">
   <title>DMOS | Dual-Modal Ocular Surface Analysis</title>
-  <link rel="stylesheet" href="assets/style.css?v=20261108-2">
+  <link rel="stylesheet" href="assets/style.css?v=20261126-1">
   <script src="assets/main.js" defer></script>
 </head>
 <body>
@@ -41,14 +41,11 @@
       </div>
     </div>
   </section>
-  <section class="section compact" aria-label="Device demonstration and system overview">
-    <div class="container system-overview">
+  <section class="section compact" aria-label="Device demonstration">
+    <div class="container system-overview single">
       <figure class="device-demo">
         <img class="main-figure" src="assets/Device.gif" width="760" height="640" alt="DMOS imaging device demonstration">
         <figcaption>Multimodal Ocular Surface Analysis Device</figcaption>
-      </figure>
-      <figure><img class="main-figure" src="assets/dmos-system.png" width="1160" height="720" alt="Portable RGB–NIR acquisition device and asymmetric dual-branch segmentation architecture">
-        <figcaption>Multimodal Ocular Surface Segmentation System</figcaption>
       </figure>
     </div>
   </section>
@@ -56,10 +53,11 @@
     <div class="container">
       <h2>Imaging &amp; Segmentation</h2>
       <div class="feature-grid">
-        <article class="card"><span class="step">01 / ACQUIRE</span><h3>Shared optical path</h3><p>A portable device switches visible and 850 nm NIR illumination and filters, capturing paired images approximately 150 ms apart.</p></article>
-        <article class="card"><span class="step">02 / FUSE</span><h3>Task-aware representations</h3><p>Task-aware residual modulation (TRM) in DAOS combines RGB-dominant eyelid features with NIR-dominant gland features.</p></article>
-        <article class="card"><span class="step">03 / REFINE</span><h3>Anatomy-guided detail</h3><p>Eyelid ROI processing, high-resolution gland injection, and Gland-Gap Convolution (G<sup>2</sup>Conv) combine global context, adaptive curvilinear sampling, and gap supervision to preserve gland continuity and separation.</p></article>
+        <article class="card"><span class="step">01 / ACQUIRE</span><h3>Dual-modal capture</h3><p>A handheld device captures paired visible (RGB) and near-infrared (NIR) images of the everted eyelid.</p></article>
+        <article class="card"><span class="step">02 / SEGMENT</span><h3>Automated segmentation</h3><p>The DAOS framework jointly segments the eyelid and meibomian glands from the paired images.</p></article>
+        <article class="card"><span class="step">03 / QUANTIFY</span><h3>Gland analysis</h3><p>The MG ratio is computed as the segmented gland area divided by the segmented eyelid area.</p></article>
       </div>
+      <p class="caption">Technical details of the imaging system and the DAOS framework will be released after the manuscript is published.</p>
     </div>
   </section>
   <section id="dataset" class="section">
@@ -80,7 +78,7 @@
         <tbody><tr><th scope="row">DMOS</th><td>94.567 ± 0.050</td><td>77.650 ± 0.098</td><td>85.277 ± 0.108</td><td>56.573 ± 1.133</td></tr>
         <tr><th scope="row">MGD1K</th><td>97.430 ± 0.053</td><td>83.150 ± 0.040</td><td>91.540 ± 0.066</td><td>41.273 ± 0.070</td></tr></tbody>
       </table></div>
-      <p class="caption">On DMOS, DAOS improves MG Dice and clDice over the strongest multimodal fusion baseline by 2.350 and 2.354 percentage points, respectively. For MGD1K, the same image is fed into both encoders to evaluate single-modality segmentation.</p>
+      <p class="caption">On DMOS, DAOS improves MG Dice and clDice over the strongest multimodal fusion baseline by 2.350 and 2.354 percentage points, respectively. MGD1K is used to evaluate single-modality segmentation.</p>
       <figure><img class="main-figure" src="assets/dmos-results.png" width="1170" height="485" loading="lazy" alt="Two DMOS examples comparing eyelid and gland segmentation against baselines and ground truth">
       </figure>
     </div>
